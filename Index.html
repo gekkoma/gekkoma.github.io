@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intranet Tissot - Espace Collaborateur</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="logo.png" alt="Logo Tissot" class="main-logo">
+                <div class="tagline">Innovateurs par Tradition</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#actualites">Actualités</a></li>
+                    <li><a href="#rh">Ressources Humaines</a></li>
+                    <li><a href="#visites">Visites</a></li>
+                    <li>
+                        <!-- BOUTON THEME -->
+                        <!-- BOUTON THEME -->
+                        <div class="theme-switch">
+                            <input type="checkbox" id="themeToggle" />
+                            <label for="themeToggle" class="switch-label">
+                                <span class="switch-ball">🌙</span>
+                            </label>
+                        </div>
+
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>ESPACE COLLABORATEUR</h1>
+            <p>Votre portail intranet premium</p>
+        </div>
+    </div>
+
+    <!-- CONTAINER -->
+    <div class="container">
+        
+        <!-- ACTUALITÉS -->
+        <section id="actualites">
+            <h2>Actualités</h2>
+            <div class="news-form">
+                <h3>📝 Ajouter une actualité</h3>
+                <form id="newsForm">
+                    <div class="form-group">
+                        <label for="newsTitle">Titre</label>
+                        <input type="text" id="newsTitle" required placeholder="Titre de l'actualité">
+                    </div>
+                    <div class="form-group">
+                        <label for="newsContent">Contenu</label>
+                        <textarea id="newsContent" required placeholder="Décrivez l'actualité..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="newsDate">Date de l’actualité</label>
+                    <input type="datetime-local" id="newsDate" required>
+                    </div>
+
+                    <button type="submit" class="btn">Publier l'actualité</button>
+                </form>
+            </div>
+            <div class="news-list" id="newsList"></div>
+        </section>
+
+        <!-- RH -->
+        <section id="rh">
+            <h2>Ressources Humaines</h2>
+            <p style="margin-bottom: 2rem; color: var(--tissot-pink); font-size: 1.1rem;">Documents essentiels pour votre quotidien chez Tissot</p>
+            <div class="hr-documents">
+                <div class="document-card">
+                    <div class="document-icon">🅿️</div>
+                    <h3>Règles du Parking</h3>
+                    <p>Modalités d'accès et règlement du parking collaborateurs</p>
+                    <button class="btn">📄 Télécharger PDF</button>
+                </div>
+                <div class="document-card">
+                    <div class="document-icon">☕</div>
+                    <h3>Règlement Cafétéria</h3>
+                    <p>Horaires, services et règles d'utilisation de la cafétéria</p>
+                    <button class="btn">📄 Télécharger PDF</button>
+                </div>
+                <div class="document-card">
+                    <div class="document-icon">🏖️</div>
+                    <h3>Demande de Congé</h3>
+                    <p>Formulaire de demande de congés et absences <br> <br></p>
+                    <button class="btn">📄 Télécharger PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISITES -->
+        <section id="visites">
+            <h2>Visites</h2>
+            <div class="calendar-container">
+                <div class="calendar-form">
+                    <h3>📅 Calendrier des visites</h3>
+                    <div class="calendar-header">
+                        <button class="btn-calendar" id="prevMonth">◀</button>
+                        <h4 id="currentMonthYear"></h4>
+                        <button class="btn-calendar" id="nextMonth">▶</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                    <div class="calendar-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot visit-day"></span>
+                            <span>Jour avec visite(s)</span>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">➕ Ajouter une visite</h3>
+                    <form id="visitForm">
+                        <div class="form-group">
+                            <label for="visitCompany">Société / Visiteur</label>
+                            <input type="text" id="visitCompany" required placeholder="Ex: Swatch Group SA">
+                        </div>
+                        <div class="form-group">
+                            <label for="visitReason">Objet de la visite</label>
+                            <input type="text" id="visitReason" required placeholder="Ex: Réunion stratégique">
+                        </div>
+                        <div class="form-group">
+                            <label for="visitDate">Date et heure</label>
+                            <input type="datetime-local" id="visitDate" required>
+                        </div>
+                        <button type="submit" class="btn">Ajouter la visite</button>
+                    </form>
+                </div>
+
+                <div class="visits-list">
+                    <h3>📍 Prochaines visites du mois</h3>
+                    <div id="visitsList"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TISSOT SA</h3>
+                <p>Chemin des Tourelles 17</p>
+                <p>2400 Le Locle</p>
+                <p>Neuchâtel, Suisse</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <a href="tel:+41327209211">+41 32 720 92 11</a>
+                <a href="mailto:intranet@tissot.ch">intranet@tissot.ch</a>
+                <a href="#">Support technique</a>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <a href="./Documents/Regle_Parking.pdf">Règle parking</a>
+                <a href="./Documents/Regle_Cafeteria.pdf">Réglement Cafétéria</a>
+                <a href="./Documents/Demande_Conger.dotx">Demande de congé</a>
+                <a href="#">Mode d'emploi</a>
+            </div>
+            <div class="footer-section">
+                <h3>Ressources</h3>
+                <a href="#">Charte graphique</a>
+                <a href="#">Templates</a>
+                <a href="#">Formations</a>
+                <a href="#">FAQ</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Tissot SA - Tous droits réservés | Intranet Collaborateur</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
